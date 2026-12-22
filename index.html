@@ -92,6 +92,8 @@ h1 { font: 700 clamp(28px, 4.5vw, 44px)/1.1 var(--display); color: var(--gold); 
 
 .tab { font: 600 13px var(--body); color: var(--muted); background: var(--frame); border: 1px solid var(--line); border-bottom-width: 2px;
   padding: 8px 14px; border-radius: 6px 6px 3px 3px; cursor: pointer; }
+.tab { flex: 0 0 100px; padding: 8px 6px; text-align: center; white-space: nowrap; }   /* round 386: one width for the builds, one for the rest */
+.tab.bt { flex: 1 1 0; min-width: 204px; max-width: 240px; }
 .tab:hover { color: var(--text); border-color: var(--gold-dim); }
 .tab .tdps { margin-left: 7px; font-weight: 700; color: var(--gold-dim); font-variant-numeric: tabular-nums; }
 .tab[aria-selected="true"] .tdps { color: var(--gold); }
@@ -103,16 +105,16 @@ h1 { font: 700 clamp(28px, 4.5vw, 44px)/1.1 var(--display); color: var(--gold); 
 .sheet { min-width: 0; border: 2px solid var(--frame-edge); border-radius: 10px; padding: 18px;
   background: linear-gradient(180deg, var(--frame-2), var(--frame) 40%), var(--frame);
   box-shadow: inset 0 0 0 1px #000, inset 0 0 40px rgba(0, 0, 0, .6), 0 10px 30px rgba(0, 0, 0, .5); }
-.bsum { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.bsum { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; align-items: center; gap: 12px 24px; min-width: 0; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .bs-name { display: grid; gap: 2px; min-width: 0; }
 .bs-name h2 { font: 700 24px/1.15 var(--display); margin: 0; color: var(--text); text-wrap: balance; }
 .who { color: var(--muted); font-size: 13px; }
 .who b { color: var(--text); font-weight: 600; }
-.dps { display: grid; gap: 2px; justify-items: center; padding: 9px 18px; border-radius: 8px; background: var(--sunk); border: 1px solid var(--line); }
+.dps { display: grid; gap: 2px; justify-items: center; padding: 9px 8px; white-space: nowrap; border-radius: 8px; background: var(--sunk); border: 1px solid var(--line); }
 .dps .n { font: 700 30px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
 .dps .u { font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dim); }
 .dps .pm { font-size: 12px; color: var(--muted); }
-.links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { display: inline-block; font: 600 12.5px var(--body); color: var(--text); text-decoration: none; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--gold-dim);
   background: linear-gradient(#2c2219, #1c1611); }
 .btn:hover { border-color: var(--gold); color: var(--gold); }
@@ -141,12 +143,25 @@ details.swmore > .sws + .sws { margin-top: 8px; }
 
 .doll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; }
 .col { display: grid; gap: 6px; min-width: 0; align-content: start; }
-.weap { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 6px 20px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.weap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .slot { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; padding: 4px; border-radius: 7px; border: 1px solid transparent; color: inherit; background: none; text-align: left; font: inherit; text-decoration: none; }
 button.slot { cursor: pointer; }
 button.slot:hover { background: var(--hover); }
 button.slot[aria-pressed="true"] { border-color: var(--gold); background: var(--sel); }
 .col.right .slot { flex-direction: row-reverse; text-align: right; }
+/* round 386: slot rows of one height, one line per field, the badges in columns */
+.doll .slot, .weap .slot { height: 76px; align-items: flex-start; padding: 5px; }
+.doll .slot .ico, .weap .slot .ico { margin-top: 1px; }
+.doll .txt, .weap .txt { flex: 1 1 0; grid-template-rows: 16px 18px 16px 16px; align-items: center; }
+.doll .txt > *, .weap .txt > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.doll .lbl, .weap .lbl { display: flex; align-items: center; gap: 6px; }
+.ln { flex: none; min-width: 74px; }
+.doll .cnt, .weap .cnt { margin: 0; align-items: center; vertical-align: 0; }
+.doll .cnt .cd, .weap .cnt .cd { min-width: 26px; text-align: center; }
+.doll .cnt .rb, .weap .cnt .rb { min-width: 36px; box-sizing: border-box; text-align: center; vertical-align: 0; text-transform: none; }
+.rb.off { visibility: hidden; }
+.col.right .lbl, .col.right .cnt, .weap .slot:nth-of-type(2), .weap .slot:nth-of-type(2) .lbl, .weap .slot:nth-of-type(2) .cnt { flex-direction: row-reverse; }
+.weap .slot:nth-of-type(2) { text-align: right; }
 .ico { width: 46px; height: 46px; flex: none; border-radius: 5px; border: 2px solid #555; background-color: #111; background-repeat: no-repeat;
   box-shadow: inset 0 0 0 1px #000, 0 0 0 1px #000; }
 .ico.q2 { border-color: var(--q2); } .ico.q3 { border-color: var(--q3); } .ico.q4 { border-color: var(--q4); } .ico.q5 { border-color: var(--q5); }
@@ -166,9 +181,11 @@ a.nm { text-decoration: none; } a.nm:hover { text-decoration: underline; }
 .cnt { display: inline-flex; gap: 4px; margin: 0 6px; letter-spacing: 0; vertical-align: 1px; }
 .cnt b { font: 700 10px/14px var(--body); padding: 0 4px; border-radius: 3px; border: 1px solid currentColor; }
 .cnt .cu { color: var(--up); } .cnt .cd { color: var(--dn); }
-.strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 22px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
-.strip h3 { margin: 0; font: 600 10.5px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dim); }
-.strip span { color: var(--gold); } .strip b { color: var(--text); font-weight: 600; margin-left: 4px; }
+.strip { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+.strip h3 { margin: 0; text-align: center; font: 600 10.5px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dim); }
+.sts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sts span { display: grid; justify-items: center; gap: 1px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--gold-dim); font-size: 11.5px; white-space: nowrap; }
+.sts b { color: var(--text); font-size: 15px; font-weight: 600; } .sts .z b { color: var(--faint); }
 
 /* the detail panel: Main, ▲ Upgrade, ▼ Alternatives */
 .a-side { position: sticky; top: 12px; min-width: 0; }
@@ -177,7 +194,8 @@ a.nm { text-decoration: none; } a.nm:hover { text-decoration: underline; }
 .ap-h h3 { margin: 0; font: 700 19px var(--display); color: var(--gold); }
 .ap-c { font-size: 12px; color: var(--muted); }
 .opt { display: grid; gap: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--frame); min-width: 0; }
-.opt.main { border-color: var(--main-edge); }
+.opt.main { border-color: var(--main-edge); min-height: 108px; align-content: start; }
+.opt.upg { min-height: 88px; align-content: start; }
 .opt.upg { border-color: var(--up-edge); background: linear-gradient(var(--up-bg), var(--up-bg)), var(--frame); }
 .opt .lbl .n { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 9px; background: var(--dn); color: #fff; letter-spacing: 0; }
 .it { display: flex; gap: 10px; align-items: center; min-width: 0; }
@@ -310,13 +328,18 @@ table.tkt .it { gap: 9px; } table.tkt .it .ico { width: 34px; height: 34px; bord
 @media (max-width: 1199px) {
   .a-wrap { grid-template-columns: minmax(0, 1fr) minmax(330px, .95fr); }
   .doll, .weap { grid-template-columns: minmax(0, 1fr); }
-  .col.right .slot { flex-direction: row; text-align: left; }
+  .col.right .slot, .col.right .lbl, .col.right .cnt, .weap .slot:nth-of-type(2), .weap .slot:nth-of-type(2) .lbl, .weap .slot:nth-of-type(2) .cnt { flex-direction: row; }
+  .col.right .slot, .weap .slot:nth-of-type(2) { text-align: left; }
+  .doll .slot.none { height: 58px; }
+  .bsum { grid-template-columns: minmax(0, 1fr) 200px; gap: 12px 14px; } .links { grid-column: 1 / -1; } .bs-name h2 { font-size: 20px; }
+  .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(204px, 1fr)); } .tab.bt { max-width: none; }
 }
 @media (max-width: 760px) {
   .a-wrap { grid-template-columns: minmax(0, 1fr); }
   .sheet { padding: 12px; }
-  .links { margin-left: 0; }
-  .bsum { gap: 10px 16px; }
+  .bsum { grid-template-columns: minmax(0, 1fr); gap: 10px; } .bs-name h2 { font-size: 24px; }
+  .sts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tab .tdps { display: block; margin: 0; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tab, .tab.bt { min-width: 0; }
   .apanel { margin: 2px 0 8px; padding: 12px; }
   .bar { width: 64px; }
   .rank li { grid-template-columns: 16px auto minmax(0, 1fr); }
@@ -401,14 +424,21 @@ table.tkt .it { gap: 9px; } table.tkt .it .ico { width: 34px; height: 34px; bord
   function srcOf(id) { var it = IT[id]; return (it && it.from) || (it && it.raid ? NOSRC : 'Source not listed'); }
   function alts(b, s) { return ((b.alts[s] || {}).alts) || []; }
   function countTxt(b, s) { var a = b.alts[s] || {}, n = alts(b, s).length; return (a.up ? '1 upgrade' : 'no upgrade') + ' · ' + (n ? n + ' alternative' + (n > 1 ? 's' : '') : 'no alternative'); }
+  // Round 386 (Xn: "the size and placements of the fields are all different due to word length etc. make it all consistent"): every slot
+  // is a row of one height with one line each for its label, name, source and enchant. The source is the short one: who drops or sells
+  // it ("Token: Onyxia", "Vendor: Warsong Gulch"); the raid is a tag beside the label; the panel and the tooltip have the full text.
+  function slotSrc(id) {
+    var t = srcOf(id), m = /^(Token|Vendor|Drop): (.+) \(([^()]+)\)$/.exec(t); if (!m) return t;
+    return m[1] === 'Drop' ? (IT[id] && IT[id].raid === m[3] ? 'Drop: ' + m[2] : t) : m[1] + ': ' + m[3];
+  }
   function slotHtml(b, s) {
     var id = b.slots[s[0]], it = id && IT[id], en = b.ench && b.ench[s[0]], a = b.alts[s[0]] || {}, n = alts(b, s[0]).length;
     if (!it) return '<div class="slot none"><span class="ico empty" aria-hidden="true"></span><span class="txt"><span class="lbl">' + s[1] + '</span></span></div>';
     var q = qOf(it), nw = isNew(b, s[0]);
     return '<button type="button" class="slot" data-slot="' + s[0] + '" data-id="' + id + '" data-b="' + b.key + '" data-s="' + s[0] + '" aria-pressed="' + (openOf(b) === s[0]) + '" aria-controls="apanel" aria-label="' + esc(s[1] + ': ' + it.name + (it.raid ? ' (' + it.raid + ')' : '') + (nw ? ', new over the pre-raid list' : '') + ', ' + countTxt(b, s[0])) + '">' +
       '<span class="ico q' + q + '" style="' + icoStyle(it, 46) + '" aria-hidden="true"></span>' +
-      '<span class="txt"><span class="lbl">' + s[1] + '<span class="cnt" aria-hidden="true">' + (a.up ? '<b class="cu">▲</b>' : '') + (n ? '<b class="cd">▼ ' + n + '</b>' : '') + (nw ? '<b class="cn">new</b>' : '') + '</span></span>' +
-      '<span class="nm q' + q + '">' + esc(it.name) + '</span>' + (en ? '<span class="ench">' + esc(en) + '</span>' : '') + '<span class="src">' + esc(srcOf(id)) + raidTag(id) + '</span></span></button>';   // round 216 (user): where it drops, always shown
+      '<span class="txt"><span class="lbl"><span class="ln">' + s[1] + '</span><span class="cnt" aria-hidden="true">' + (n ? '<b class="cd">▼ ' + n + '</b>' : '') + (a.up ? '<b class="cu">▲</b>' : '') + (L.p1 ? (raidTag(id) || '<i class="rb off"></i>') : '') + (nw ? '<b class="cn">new</b>' : '') + '</span></span>' +
+      '<span class="nm q' + q + '">' + esc(it.name) + '</span><span class="src">' + esc(slotSrc(id)) + '</span>' + (en ? '<span class="ench">' + esc(en) + '</span>' : '') + '</span></button>';   // round 216 (user): where it drops, always shown
   }
   function fmt(n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   // round 216, layout B: the chosen slot per build (first slot with an upgrade until one is clicked)
@@ -519,15 +549,11 @@ table.tkt .it { gap: 9px; } table.tkt .it .ico { width: 34px; height: 34px; bord
       (n ? '<ol class="rank">' + al.map(function (x, i) { return altRow(b, x, i, full); }).join('') + '</ol><span class="barkey">Best first. Bar: DPS lost against the main item' + key + '.</span>' : '<span class="none">' + (MAXLOSS ? 'Nothing else within ' + MAXLOSS + ' DPS' : 'No other item for this slot') + '</span>') + '</div></section>';
   }
   function statsHtml(b) {
-    var s = b.sheet, rows = [['Spell Power', fmt(s.sp)]];
-    if (s.shadowSp) rows.push(['Shadow Spell Power', '+' + fmt(s.shadowSp)]);
-    if (s.fireSp) rows.push(['Fire Spell Power', '+' + fmt(s.fireSp)]);
-    rows.push(['Hit', s.hitPct + '%'], ['Crit', fmt(s.critPct, 2) + '%']);
-    if (s.hastePct) rows.push(['Haste', s.hastePct + '%']);
-    rows.push(['Intellect', fmt(s.int)], ['Spirit', fmt(s.spi)], ['Stamina', fmt(s.sta)]);
-    if (s.pierce) rows.push(['Spell Pierce', fmt(s.pierce)]);
-    if (s.mp5) rows.push(['Mana per 5 sec', fmt(s.mp5)]);
-    return '<div class="strip"><h3>From these items and enchants</h3>' + rows.map(function (r) { return '<span>' + r[0] + '<b>' + r[1] + '</b></span>'; }).join('') + '</div>';
+    // Round 386: the same ten fields in the same places for every build (a 0 is shown, dimmed)
+    var s = b.sheet, pct = function (x) { return x ? fmt(x, 1) + '%' : 0; }, sch = s.shadowSp && s.fireSp ? 'School' : s.fireSp ? 'Fire' : 'Shadow';
+    var rows = [['Spell Power', fmt(s.sp)], [sch + ' Power', s.shadowSp && s.fireSp ? '+' + fmt(s.shadowSp) + ' / +' + fmt(s.fireSp) : s.shadowSp || s.fireSp ? '+' + fmt(s.shadowSp || s.fireSp) : 0], ['Hit', pct(s.hitPct)], ['Crit', pct(s.critPct)], ['Haste', pct(s.hastePct)],
+      ['Intellect', fmt(s.int)], ['Spirit', fmt(s.spi)], ['Stamina', fmt(s.sta)], ['Spell Pierce', fmt(s.pierce || 0)], ['Mana / 5 sec', fmt(s.mp5 || 0)]];
+    return '<div class="strip"><h3>From these items and enchants</h3><div class="sts">' + rows.map(function (r) { return '<span' + (+r[1] === 0 ? ' class="z"' : '') + '><b>' + r[1] + '</b>' + r[0] + '</span>'; }).join('') + '</div></div>';
   }
   // Phase 1: a card per raid (data.json p1.raids; p1.loot = how many of its items the list's pool has: 0 = not known yet)
   function raidsHtml() {
@@ -535,9 +561,9 @@ table.tkt .it { gap: 9px; } table.tkt .it .ico { width: 34px; height: 34px; bord
     return '<div class="raids" role="list" aria-label="Phase 1 raids">' + R.map(function (r) { var n = (D.p1.loot || {})[r] || 0;
       return '<div class="raid' + (n ? ' known' : '') + '" role="listitem"><b>' + esc(r) + '</b><span>' + (n ? n + ' Warlock item' + (n > 1 ? 's' : '') + ' known so far' : 'Loot not known yet') + '</span></div>'; }).join('') + '</div>';
   }
-  // Phase 1: what "new" and the raid tags mean, under the sheet (only the raids this build wears)
+  // Phase 1: what "new" and the raid tags mean, under the sheet (every raid of the phase)
   function p1Key(b) {
-    var worn = {}; Object.keys(b.slots).forEach(function (k) { var r = IT[b.slots[k]] && IT[b.slots[k]].raid; if (r) worn[r] = 1; });
+    var worn = {}; (D.p1.raids || []).forEach(function (r) { worn[r] = 1; }); Object.keys(b.slots).forEach(function (k) { var r = IT[b.slots[k]] && IT[b.slots[k]].raid; if (r) worn[r] = 1; });   // round 386: every raid of the phase, so the line is the same for each build
     var nn = Object.keys(b.slots).filter(function (k) { return isNew(b, k); }).length;
     var h = (nn ? '<span><span class="cnt" aria-hidden="true"><b class="cn">new</b></span>' + nn + ' slot' + (nn > 1 ? 's' : '') + ' changed from the pre-raid list</span>' : '') +
       Object.keys(worn).map(function (r) { return '<span>' + raidAbbr(r) + ' ' + esc(raidName(r)) + '</span>'; }).join('');
@@ -552,8 +578,8 @@ table.tkt .it { gap: 9px; } table.tkt .it .ico { width: 34px; height: 34px; bord
         '<div class="dps"><span class="n">' + fmt(b.dps, 1) + '</span><span class="u">Sim DPS</span><span class="pm">± ' + b.err + ' over 1,000 boss fights</span>' + (b.vsPre != null ? '<span class="vs">' + vsTxt(b.vsPre) + ' over pre-raid</span>' : '') + '</div>' +
         '<div class="links"><a class="btn" href="' + esc(b.talents) + '" target="_blank" rel="noopener">Talents on Wowhead</a></div></div>' +
       '<div class="doll"><div class="col left">' + col(LEFT) + '</div><div class="col right">' + col(RIGHT) + '</div></div>' +
-      '<div class="weap" style="--n:' + weap.length + '">' + col(weap) + '</div>' + statsHtml(b) +
-      (sets.length ? '<div class="setline">' + sets.map(function (s) { return esc(s.name) + ' ' + s.worn + '/' + s.size; }).join(' · ') + '</div>' : '') + (L.p1 ? p1Key(b) : '') + swHtml(b) + '</section>' +
+      '<div class="weap">' + col(weap) + '</div>' + statsHtml(b) +
+      (L.B.some(function (x) { return x.sets.some(function (s) { return s.worn >= 2; }); }) ? '<div class="setline">' + (sets.map(function (s) { return esc(s.name) + ' ' + s.worn + '/' + s.size; }).join(' · ') || 'No item set worn') + '</div>' : '') + (L.p1 ? p1Key(b) : '') + swHtml(b) + '</section>' +
       (narrow ? '' : '<aside class="a-side">' + panelHtml(b) + '</aside>') + '</div>';
   }
   // Rings and trinkets have no order: in the table each build's pair is listed the same way (the item more builds wear first),
@@ -762,7 +788,7 @@ table.tkt .it { gap: 9px; } table.tkt .it .ico { width: 34px; height: 34px; bord
       chEl.hidden = false;
     } else chEl.hidden = true;
     var LB = L.B;
-    $('tabs').innerHTML = LB.map(function (b, i) { return '<button class="tab" role="tab" type="button" data-i="' + i + '" aria-selected="' + (i === cur) + '">' + esc(b.short) + '<span class="tdps">' + fmt(b.dps, 1) + '</span></button>'; }).join('') +
+    $('tabs').innerHTML = LB.map(function (b, i) { return '<button class="tab bt" role="tab" type="button" data-i="' + i + '" aria-selected="' + (i === cur) + '">' + esc(b.short) + '<span class="tdps">' + fmt(b.dps, 1) + '</span></button>'; }).join('') +
       (L.p1 ? '' : (D.reviewTab ? '<button class="tab" role="tab" type="button" data-i="' + (B.length + 1) + '" aria-selected="' + (cur === B.length + 1) + '">Enchants</button>' : '')) +   // Enchants: the pre-raid list's
       (TKD ? '<button class="tab" role="tab" type="button" data-i="' + TKI + '" aria-selected="' + (cur === TKI) + '">Trinkets</button>' : '') +   // round 306: hidden without trinkets.json; 2026-12-15: Phase 1 its own (trinkets-p1.json)
       '<button class="tab" role="tab" type="button" data-i="' + LB.length + '" aria-selected="' + (cur === LB.length) + '">All builds</button>';   // round 216: All builds last
